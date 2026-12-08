@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <meta name="theme-color" content="#10090d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Convite especial de 15 anos da Natália.">
+
+  <title>XV da Natália</title>
+
+  <script>
+    document.documentElement.className = "js";
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ======================================
+       ABERTURA ORIGINAL
+  ====================================== -->
+
+  <header class="hero" id="capa">
+
+    <canvas
+      class="luzes"
+      id="luzesCapa"
+      aria-hidden="true">
+    </canvas>
+
+    <div class="hero-content">
+
+      <p class="label">Uma noite inesquecível</p>
+
+      <h1>XV</h1>
+
+      <p class="hero-name">Natália</p>
+
+      <p class="hero-script">Você está convidado(a)</p>
+
+      <p class="hero-description">
+        Vocês acompanharam várias fases da minha vida,<br>
+        quero vocês comigo nessa nova fase
+      </p>
+
+      <button
+        class="gold-button open-btn"
+        id="botaoEntrar"
+        type="button">
+        ENTRAR NA CELEBRAÇÃO
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- ======================================
+       CONVITE PRINCIPAL
+  ====================================== -->
+
+  <main id="content" tabindex="-1">
+
+    <div class="cintilacoes" aria-hidden="true"></div>
+
+    <!-- MENU FIXO -->
+    <nav class="menu-convite" aria-label="Navegação do convite">
+
+      <a class="menu-logo" href="#inicio">XV <span>Natália</span></a>
+
+      <div class="menu-links">
+        <a href="#inicio" class="ativo" aria-current="location">Início</a>
+        <a href="#data">Data e local</a>
+        <a href="#dress-code">Dress code</a>
+        <a href="#confirmacao">Confirmação</a>
+        <a href="#presentes">Presentes</a>
+        <a href="#cronograma-secao">Programação</a>
+      </div>
+
+    </nav>
+
+
+    <!-- 1. CONTAGEM REGRESSIVA -->
+    <header class="convite-hero revelar" id="inicio">
+
+      <div class="contagem" id="contagem">
+
+        <p class="monograma" aria-hidden="true">XV</p>
+
+        <p class="convite-nome">Natália</p>
+
+        <p class="sobretitulo" id="contagem-titulo">Faltam</p>
+
+        <div class="relogio" role="timer" aria-labelledby="contagem-titulo">
+          <div><strong id="dias">00</strong><span>Dias</span></div>
+          <div><strong id="horas">00</strong><span>Horas</span></div>
+          <div><strong id="minutos">00</strong><span>Minutos</span></div>
+          <div><strong id="segundos">00</strong><span>Segundos</span></div>
+        </div>
+
+        <p class="data-legenda">23 DE JANEIRO DE 2027 · 19H30</p>
+
+      </div>
+
+    </header>
+
+
+    <!-- 2. MENSAGEM -->
+    <section class="secao revelar" id="mensagem">
+
+      <span class="numero-secao">Uma nova fase</span>
+      <h2>Uma nova história começa aqui</h2>
+
+      <blockquote class="texto citacao">
+        Chegar aos 15 é descobrir que a vida está cheia de novas possibilidades.
+        É deixar para trás algumas versões de mim e abraçar tudo aquilo que ainda
+        está por vir. Quero celebrar esse momento especial ao lado de pessoas que
+        fazem parte da minha história.
+      </blockquote>
+
+      <p class="frase">
+        Quinze anos são como uma rosa se abrindo: cada pétala guarda quem eu fui
+        e revela, com delicadeza, quem estou começando a ser.
+      </p>
+
+      <p class="ass">Ass: <span>Natália</span></p>
+
+    </section>
+
+
+    <!-- 3. DATA -->
+    <section class="secao revelar" id="data">
+
+      <span class="numero-secao">Reserve esta data</span>
+      <h2>Data e hora</h2>
+
+      <div class="card arco">
+        <p class="dia-semana">Sábado</p>
+        <p class="dia">23</p>
+        <p class="mes">de janeiro de 2027</p>
+        <p class="hora">19h30</p>
+      </div>
+
+      <div class="acoes">
+        <button class="botao" id="agenda-arquivo" type="button">Adicionar ao calendário</button>
+      </div>
+
+    </section>
+
+
+    <!-- 4. LOCAL -->
+    <section class="secao revelar" id="local">
+
+      <span class="numero-secao">Nosso encontro</span>
+      <h2>Local da celebração</h2>
+
+      <div class="card">
+        <svg class="icone-local" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>
+          <circle cx="12" cy="9.5" r="2.5"/>
+        </svg>
+        <p class="destaque">Life Eventos 2023</p>
+        <address id="endereco">
+          R. Olindo Sequinel, 275 – Capão Raso<br>
+          Curitiba – PR
+        </address>
+      </div>
+
+      <div class="acoes">
+        <a class="botao" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/dir/?api=1&amp;destination=Life+Eventos+2023%2C+R.+Olindo+Sequinel%2C+275%2C+Curitiba+-+PR">
+          Abrir rota no Google Maps
+        </a>
+        <button class="botao botao-linha" id="copiar-endereco" type="button">Copiar endereço</button>
+      </div>
+
+      <p class="aviso" id="aviso-copia" role="status"></p>
+
+    </section>
+
+
+    <!-- 5. DRESS CODE -->
+    <section class="secao revelar" id="dress-code">
+
+      <span class="numero-secao">Vista-se para a ocasião</span>
+      <h2>Dress code</h2>
+
+      <div class="card preto">
+        <p class="selo">Atenção</p>
+        <p class="preto-titulo">Preto obrigatório</p>
+        <p>Todos os convidados devem vir vestidos de preto.</p>
+
+        <p class="paleta-titulo">Tons permitidos</p>
+
+        <ul class="paleta">
+          <li><i style="--tom: #000000"></i><span>Preto absoluto</span></li>
+          <li><i style="--tom: #111114"></i><span>Ônix</span></li>
+          <li><i style="--tom: #1d1715"></i><span>Ébano</span></li>
+          <li><i style="--tom: #0c1020"></i><span>Meia-noite</span></li>
+          <li><i style="--tom: #26272b"></i><span>Carvão</span></li>
+        </ul>
+      </div>
+
+    </section>
+
+
+    <!-- 6. CONFIRMAÇÃO -->
+    <section class="secao revelar" id="confirmacao">
+
+      <span class="numero-secao">Sua presença é especial</span>
+      <h2>Confirmação de presença</h2>
+
+      <div class="card">
+        <p class="destaque">Confirme até 22 de janeiro</p>
+        <p class="texto">Será uma alegria celebrar esse momento com você!</p>
+
+        <label class="campo" for="nome-convidado">Seu nome</label>
+        <input id="nome-convidado" type="text" autocomplete="name" maxlength="80" placeholder="Nome e sobrenome">
+
+        <a class="botao" id="whatsapp" target="_blank" rel="noopener">Confirmar pelo WhatsApp</a>
+      </div>
+
+    </section>
+
+
+    <!-- 7. PRESENTES -->
+    <section class="secao revelar" id="presentes">
+
+      <span class="numero-secao">Com carinho</span>
+      <h2>Sugestões de presentes</h2>
+
+      <p class="texto">
+        Sua presença é o mais importante. Se quiser me mimar,
+        aqui vão algumas ideias:
+      </p>
+
+      <ul class="presentes">
+        <li>Tênis de corrida <small>Tamanho 35/36</small></li>
+        <li>Maquiagem</li>
+        <li>Acessórios prateados</li>
+        <li>Perfumes</li>
+        <li>Body splash</li>
+        <li>Dinheiro</li>
+        <li>Wepink</li>
+        <li>Crocs</li>
+        <li>Sapatos</li>
+        <li>Outros mimos</li>
+      </ul>
+
+    </section>
+
+
+    <!-- 8. CRONOGRAMA -->
+    <section class="secao revelar" id="cronograma-secao">
+
+      <span class="numero-secao">A programação</span>
+      <h2>Cronograma da noite</h2>
+
+      <ol class="linha-tempo" id="cronograma"></ol>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape revelar">
+
+      <p class="selo-xv" aria-hidden="true">XV</p>
+      <p class="convidado">Espero por você</p>
+      <p class="nome">Natália</p>
+      <p class="rodape-info">
+        <span>23 · 01 · 2027 às 19h30</span>
+        <span>Life Eventos 2023 · Curitiba – PR</span>
+      </p>
+      <span class="linha-decorativa"></span>
+      <p class="assinatura">UMA NOITE PARA GUARDAR NA MEMÓRIA</p>
+
+    </footer>
+
+  </main>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
