@@ -17,7 +17,7 @@ const CONFIG = {
   // Informe o número com código do país + DDD + número.
   // Exemplo: 5541999999999
   // Deixe vazio para permitir que o convidado escolha o contato.
-  whatsapp: "",
+  whatsapp: "554185045336",
 
   mensagem:
     "Olá! Confirmo minha presença na festa de 15 anos da Natália, no dia 23/01/2027 às 19h30. Meu nome é: ",
@@ -27,18 +27,7 @@ const CONFIG = {
   // Fim da festa (usado no calendário e na contagem).
   fimFesta: "2027-01-24T00:00:00-03:00",
 
-  local: "Life Eventos 2023, R. Olindo Sequinel, 275 – Capão Raso, Curitiba – PR",
-
-  cronograma: [
-    ["19h30", "Recepção dos convidados"],
-    ["20h15", "Entrada da debutante"],
-    ["20h30", "Homenagens e brinde"],
-    ["20h45", "Valsa"],
-    ["21h15", "Jantar"],
-    ["22h15", "Parabéns e bolo"],
-    ["22h45", "Pista de dança"],
-    ["00h00", "Encerramento"]
-  ]
+  local: "Life Eventos 2023, R. Olindo Sequinel, 275 – Capão Raso, Curitiba – PR"
 };
 
 
@@ -189,50 +178,48 @@ function configurarWhatsApp() {
   const numero = CONFIG.whatsapp.replace(/\D/g, "");
 
   const campo = $("nome-convidado");
+  const aviso = $("aviso-nome");
 
+  function nomeValido() {
+    return campo && campo.value.trim().length >= 2;
+  }
+
+  // O link do WhatsApp só existe depois que o nome é preenchido.
   function atualizarLink() {
-    const nome = campo ? campo.value.trim() : "";
-    const mensagem = encodeURIComponent(CONFIG.mensagem + nome);
+
+    if (!nomeValido()) {
+      whatsapp.setAttribute("href", "#confirmacao");
+      return;
+    }
+
+    const mensagem = encodeURIComponent(CONFIG.mensagem + campo.value.trim());
 
     whatsapp.href = numero
       ? `https://wa.me/${numero}?text=${mensagem}`
       : `https://wa.me/?text=${mensagem}`;
+
+    if (aviso) aviso.textContent = "";
+    campo.removeAttribute("aria-invalid");
   }
 
   if (campo) campo.addEventListener("input", atualizarLink);
 
-  atualizarLink();
+  whatsapp.addEventListener("click", (evento) => {
 
-}
+    if (nomeValido()) return;
 
+    evento.preventDefault();
 
-/* ======================================
-   6. CRONOGRAMA
-====================================== */
+    if (aviso) aviso.textContent = "Digite seu nome para confirmar a presença.";
 
-function montarCronograma() {
-
-  const cronograma = $("cronograma");
-
-  if (!cronograma) return;
-
-  const itens = CONFIG.cronograma.map(([hora, etapa]) => {
-
-    const item = document.createElement("li");
-
-    const horario = document.createElement("time");
-    horario.textContent = hora;
-
-    const descricao = document.createElement("span");
-    descricao.textContent = etapa;
-
-    item.append(horario, descricao);
-
-    return item;
+    if (campo) {
+      campo.setAttribute("aria-invalid", "true");
+      campo.focus();
+    }
 
   });
 
-  cronograma.replaceChildren(...itens);
+  atualizarLink();
 
 }
 
@@ -307,6 +294,10 @@ function iniciarMenu() {
     link.addEventListener("click", (evento) => {
 
       const seletor = link.getAttribute("href");
+
+      // O botão do WhatsApp muda de link; só tratamos âncoras internas.
+      if (link.id === "whatsapp" || !/^#[\w-]+$/.test(seletor)) return;
+
       const destino = document.querySelector(seletor);
 
       if (!destino) return;
@@ -330,8 +321,7 @@ function iniciarMenu() {
     "local": "data",
     "dress-code": "dress-code",
     "confirmacao": "confirmacao",
-    "presentes": "presentes",
-    "cronograma-secao": "cronograma-secao"
+    "presentes": "presentes"
   };
 
   let atual = "";
@@ -350,7 +340,7 @@ function iniciarMenu() {
     const noFim = window.innerHeight + window.scrollY >=
       document.documentElement.scrollHeight - 4;
 
-    if (noFim) id = "cronograma-secao";
+    if (noFim) id = "presentes";
 
     if (id === atual) return;
 
@@ -399,40 +389,18 @@ function configurarExtras() {
   const fim = formatar(CONFIG.fimFesta);
   const titulo = "XV da Natália";
 
-  $("agenda-arquivo")?.addEventListener("click", () => {
+  const google = $("agenda-google");
 
-    const texto = (valor) => valor.replace(/([,;\\])/g, "\\$1");
-
-    const ics = [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//XV Natalia//Convite//PT-BR",
-      "BEGIN:VEVENT",
-      "UID:xv-natalia-20270123@convite",
-      `DTSTAMP:${formatar(Date.now())}`,
-      `DTSTART:${inicio}`,
-      `DTEND:${fim}`,
-      `SUMMARY:${texto(titulo)}`,
-      `LOCATION:${texto(CONFIG.local)}`,
-      `DESCRIPTION:${texto("Traje: preto obrigatório.")}`,
-      "END:VEVENT",
-      "END:VCALENDAR"
-    ].join("\r\n");
-
-    const url = URL.createObjectURL(
-      new Blob([ics], { type: "text/calendar;charset=utf-8" })
-    );
-
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "xv-natalia.ics";
-    document.body.append(link);
-    link.click();
-    link.remove();
-
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-
-  });
+  if (google) {
+    google.href = "https://calendar.google.com/calendar/render?" +
+      new URLSearchParams({
+        action: "TEMPLATE",
+        text: titulo,
+        dates: `${inicio}/${fim}`,
+        location: CONFIG.local,
+        details: "Traje: preto obrigatório."
+      });
+  }
 
   $("copiar-endereco")?.addEventListener("click", async () => {
 
@@ -459,8 +427,6 @@ function iniciarFuncoesConvite() {
   iniciarContagem();
 
   configurarWhatsApp();
-
-  montarCronograma();
 
   iniciarRevelacao();
 
