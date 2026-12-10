@@ -1,1120 +1,272 @@
-/* ======================================
-   PARTE A — BASE E ABERTURA (original, sem alterações visuais)
-====================================== */
-
-
-/* ======================================
-   1. VARIÁVEIS
-====================================== */
-
-:root {
-  --black: #10090d;
-  --vinho: #2a0312;
-  --vinho-medio: #4a0614;
-  --ouro: #c5a46d;
-  --ouro-light: #e5cca0;
-  --creme: #f3e8d8;
-
-  --gold-gradient: linear-gradient(
-    135deg,
-    #f3dfb4 0%,
-    #c5a46d 42%,
-    #9c7a45 68%,
-    #e5cca0 100%
-  );
-
-  --font-serif: "Cormorant Garamond", serif;
-  --font-script: "Italianno", cursive;
-  --font-sans: "DM Sans", sans-serif;
-
-  --safe-top: env(safe-area-inset-top, 0px);
-  --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --safe-left: env(safe-area-inset-left, 0px);
-  --safe-right: env(safe-area-inset-right, 0px);
-
-  color-scheme: dark;
-}
-
-
-/* ======================================
-   2. BASE
-====================================== */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--black);
-  scroll-behavior: smooth;
-  scroll-padding-top: 84px;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-body {
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: var(--black);
-  color: var(--creme);
-  font-family: var(--font-sans);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-
-button {
-  font-family: inherit;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid var(--ouro-light);
-  outline-offset: 4px;
-}
-
-
-/* ======================================
-   3. CAPA ORIGINAL
-====================================== */
-
-.hero {
-  min-height: 100vh;
-  min-height: 100svh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-
-  padding:
-    calc(2.8rem + var(--safe-top))
-    calc(1.6rem + var(--safe-right))
-    calc(2.8rem + var(--safe-bottom))
-    calc(1.6rem + var(--safe-left));
-
-  overflow: hidden;
-
-  background:
-    linear-gradient(
-      180deg,
-      rgba(125, 0, 20, 0.20) 0%,
-      rgba(105, 0, 25, 0.48) 35%,
-      rgba(65, 5, 25, 0.78) 70%,
-      #19070e 100%
-    ),
-    url("https://i.pinimg.com/originals/a2/fb/ba/a2fbbac210730bc2fb8cc903c47adcc8.png")
-    center / cover no-repeat;
-
-  transition: opacity .8s ease, transform .8s ease;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(190, 0, 25, 0.22),
-      transparent 35%,
-      rgba(45, 0, 18, 0.75) 100%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 35%,
-      rgba(25, 5, 14, 0.65) 100%
-    );
-
-  pointer-events: none;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 16px;
-
-  border: 1px solid var(--ouro);
-  outline: 1px solid #c5a46d55;
-  outline-offset: 6px;
-
-  margin:
-    var(--safe-top)
-    var(--safe-right)
-    var(--safe-bottom)
-    var(--safe-left);
-
-  pointer-events: none;
-}
-
-
-/* ======================================
-   4. CONTEÚDO DA CAPA
-====================================== */
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  animation: entrance 1.5s ease;
-}
-
-.hero-content::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 12%;
-
-  width: 22rem;
-  height: 22rem;
-  max-width: 120%;
-
-  transform: translateX(-50%);
-
-  background: radial-gradient(
-    circle,
-    rgba(253, 169, 25, 0.2),
-    transparent 65%
-  );
-
-  pointer-events: none;
-  z-index: -1;
-
-  animation: respirar 7s ease-in-out infinite;
-}
-
-.label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .8rem;
-
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  color: var(--ouro);
-}
-
-.label::before,
-.label::after {
-  content: "";
-  flex: 0 1 1.8rem;
-  height: 1px;
-}
-
-.label::before {
-  background: linear-gradient(90deg, transparent, var(--ouro));
-}
-
-.label::after {
-  background: linear-gradient(270deg, transparent, var(--ouro));
-}
-
-.hero h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(8rem, 35vw, 10.9rem);
-  font-weight: 300;
-  line-height: .85;
-  margin: 2.2rem 0 1.25rem;
-
-  background: var(--gold-gradient);
-  background-size: 200% 200%;
-
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  filter: drop-shadow(0 4px 22px rgba(0, 0, 0, .35));
-  animation: brilho 9s ease-in-out infinite;
-}
-
-.hero-name {
-  font-family: var(--font-script);
-  font-size: clamp(3.4rem, 15vw, 4.7rem);
-  color: var(--ouro);
-  margin-top: 1.1rem;
-  line-height: 1.2;
-  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.5);
-}
-
-.hero-script {
-  font-family: var(--font-script);
-  font-size: clamp(3.2rem, 14vw, 4.5rem);
-  color: var(--ouro-light);
-  line-height: 1;
-  text-shadow: 0 3px 15px #00000070;
-}
-
-.hero-description {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  color: var(--creme);
-  line-height: 1.7;
-  margin-top: .4rem;
-  letter-spacing: .03em;
-  text-shadow: 0 2px 10px #00000080;
-  text-wrap: pretty;
-}
-
-
-/* ======================================
-   5. BOTÃO ORIGINAL
-====================================== */
-
-.gold-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  min-height: 2.9rem;
-  padding: .9rem 1.8rem;
-  border: 0;
-
-  background: linear-gradient(
-    135deg,
-    var(--ouro-light),
-    var(--ouro) 55%,
-    #a8864d
-  );
-
-  color: var(--black);
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .2em;
-  cursor: pointer;
-
-  box-shadow:
-    0 6px 20px rgba(0, 0, 0, .35),
-    inset 0 1px 0 rgba(255, 255, 255, .35);
-
-  transition: filter .3s, transform .3s;
-}
-
-.open-btn {
-  position: relative;
-  margin-top: 2.6rem;
-  min-height: 3.25rem;
-  width: 100%;
-  max-width: 18rem;
-  border-radius: 8px;
-  overflow: hidden;
-  box-shadow: 0 8px 25px #00000045;
-}
-
-.open-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -60%;
-  width: 40%;
-
-  background: linear-gradient(
-    100deg,
-    transparent,
-    rgba(255, 255, 255, .5),
-    transparent
-  );
-
-  transform: skewX(-20deg);
-  pointer-events: none;
-  animation: reflexo 2.5s ease-in-out infinite;
-}
-
-@media (hover: hover) {
-  .gold-button:hover {
-    filter: brightness(1.1);
-  }
-}
-
-.gold-button:active {
-  filter: brightness(1.1);
-  transform: scale(.96);
-}
-
-.gold-button:disabled {
-  cursor: wait;
-  opacity: .8;
-}
-
-
-/* ======================================
-   6. TRANSIÇÃO DA ABERTURA
-====================================== */
-
-.hero.saindo {
-  opacity: 0;
-  transform: scale(1.02);
-  pointer-events: none;
-}
-
-.hero[hidden] {
-  display: none !important;
-}
-
-
-/* ======================================
-   8. PONTOS DE LUZ
-   ====================================== */
-
-.luzes {
-    position: absolute;
-
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    pointer-events: none;
-
-    z-index: 1;
-}
-
-
-/* ======================================
-   18. ANIMAÇÕES GERAIS
-====================================== */
-
-@keyframes brilho {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-@keyframes respirar {
-  0%, 100% {
-    opacity: .55;
-  }
-
-  50% {
-    opacity: 1;
-  }
-}
-
-@keyframes reflexo {
-  0%, 55% {
-    left: -60%;
-  }
-
-  100% {
-    left: 130%;
-  }
-}
-
-@keyframes entrance {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes revelarPagina {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-    filter: blur(5px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-
-@media (max-width: 380px) {
-  .hero {
-    padding-left: 1.3rem;
-    padding-right: 1.3rem;
-  }
-
-  .hero h1 {
-    font-size: 8rem;
-  }
-
-  .hero-description {
-    font-size: 1.05rem;
-  }
-
-  .open-btn {
-    max-width: 17rem;
-  }
-}
-
-
-/* ======================================
-   PARTE B — CONVITE PRINCIPAL
-   Mesma linguagem da abertura: cores, fontes,
-   moldura dupla, linhas em degradê e botão.
-====================================== */
-
-#content {
-  --linha: rgba(197, 164, 109, .35);
-  --painel: linear-gradient(180deg, rgba(105, 0, 25, .48), rgba(65, 5, 25, .72) 55%, rgba(25, 7, 14, .88));
-
-  display: none;
-  position: relative;
-  padding: calc(64px + var(--safe-top)) 22px 0;
-  color: var(--creme);
-  font: 400 1.18rem/1.7 var(--font-serif);
-  text-align: center;
-  isolation: isolate;
-}
-
-#content:focus { outline: none; }
-
-/* "backwards": um transform mantido após a animação soltaria o menu fixo. */
-#content.visible {
-  display: block;
-  animation: revelarPagina 1.3s ease backwards;
-}
-
-/* mesma imagem da abertura, escurecida para dar leitura */
-#content::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, rgba(105, 0, 25, .55), rgba(65, 5, 25, .84) 45%, rgba(25, 7, 14, .94)),
-    url("https://i.pinimg.com/originals/a2/fb/ba/a2fbbac210730bc2fb8cc903c47adcc8.png") center / cover no-repeat,
-    linear-gradient(180deg, #5c0a1d, #19070e);
-}
-
-
-/* Pontos de luz, no tom dos da abertura */
-
-#content .cintilacoes { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-
-#content .cintilacoes::before,
-#content .cintilacoes::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  animation: respirar 7s ease-in-out infinite;
-}
-
-#content .cintilacoes::before {
-  background:
-    radial-gradient(circle at 7% 17%, rgba(243, 223, 180, .85) 0 1.2px, rgba(243, 223, 180, .22) 3.6px, transparent 9.6px),
-    radial-gradient(circle at 93% 24%, rgba(243, 223, 180, .85) 0 1px, rgba(243, 223, 180, .22) 3px, transparent 8px),
-    radial-gradient(circle at 4% 58%, rgba(243, 223, 180, .85) 0 0.8px, rgba(243, 223, 180, .22) 2.4px, transparent 6.4px),
-    radial-gradient(circle at 96% 61%, rgba(243, 223, 180, .85) 0 1.4px, rgba(243, 223, 180, .22) 4.2px, transparent 11.2px),
-    radial-gradient(circle at 12% 88%, rgba(243, 223, 180, .85) 0 1px, rgba(243, 223, 180, .22) 3px, transparent 8px);
-}
-
-#content .cintilacoes::after {
-  background:
-    radial-gradient(circle at 89% 9%, rgba(243, 223, 180, .85) 0 1.3px, rgba(243, 223, 180, .22) 3.9px, transparent 10.4px),
-    radial-gradient(circle at 5% 34%, rgba(243, 223, 180, .85) 0 0.8px, rgba(243, 223, 180, .22) 2.4px, transparent 6.4px),
-    radial-gradient(circle at 95% 43%, rgba(243, 223, 180, .85) 0 0.9px, rgba(243, 223, 180, .22) 2.7px, transparent 7.2px),
-    radial-gradient(circle at 8% 73%, rgba(243, 223, 180, .85) 0 1.3px, rgba(243, 223, 180, .22) 3.9px, transparent 10.4px),
-    radial-gradient(circle at 90% 87%, rgba(243, 223, 180, .85) 0 1.1px, rgba(243, 223, 180, .22) 3.3px, transparent 8.8px);
-  animation-delay: -3.5s;
-}
-
-
-/* Menu */
-
-#content .menu-convite {
-  position: fixed;
-  inset: 0 0 auto;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: calc(64px + var(--safe-top));
-  padding: var(--safe-top) max(24px, var(--safe-right)) 0 max(24px, var(--safe-left));
-  background: rgba(25, 7, 14, .94);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--linha);
-}
-
-#content .menu-logo {
-  color: var(--ouro-light);
-  text-decoration: none;
-  font: 400 1.4rem var(--font-serif);
-  letter-spacing: .1em;
-  white-space: nowrap;
-}
-
-#content .menu-logo span {
-  margin-left: 6px;
-  font: 400 1.9rem var(--font-script);
-  letter-spacing: 0;
-  color: var(--ouro);
-}
-
-#content .menu-links {
-  display: flex;
-  gap: clamp(16px, 2.2vw, 28px);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-#content .menu-links::-webkit-scrollbar { display: none; }
-
-#content .menu-links a {
-  padding: 12px 0 10px;
-  border-bottom: 1px solid transparent;
-  color: rgba(243, 232, 216, .75);
-  text-decoration: none;
-  text-transform: uppercase;
-  white-space: nowrap;
-  font: 500 .66rem var(--font-sans);
-  letter-spacing: .14em;
-  transition: color .3s, border-color .3s;
-}
-
-#content .menu-links a:hover,
-#content .menu-links a.ativo {
-  color: var(--ouro-light);
-  border-bottom-color: var(--ouro);
-}
-
-
-/* Cabeçalho do convite (diferente da capa: sem script e sem XV gigante) */
-
-#content .contagem {
-  max-width: 560px;
-  margin: 0 auto;
-  padding: 36px 0 8px;
-}
-
-#content .apresenta {
-  color: var(--ouro);
-  text-transform: uppercase;
-  font: 500 .72rem var(--font-sans);
-  letter-spacing: .38em;
-}
-
-#content .titulo-nome {
-  margin: 10px 0 0;
-  font: 500 clamp(3.1rem, 15vw, 5rem)/1 var(--font-serif);
-  letter-spacing: .14em;
-  text-indent: .14em;
-  text-transform: uppercase;
-  color: var(--creme);
-  text-shadow: 0 0 28px rgba(197, 164, 109, .35), 0 4px 18px rgba(0, 0, 0, .6);
-}
-
-#content .emblema {
-  display: grid;
-  place-items: center;
-  width: 92px;
-  height: 92px;
-  margin: 26px auto 34px;
-  border: 1px solid var(--ouro);
-  border-radius: 50%;
-  outline: 1px solid var(--linha);
-  outline-offset: 7px;
-  background: radial-gradient(circle, rgba(197, 164, 109, .22), rgba(25, 7, 14, .65) 70%);
-  box-shadow: 0 0 34px rgba(253, 169, 25, .22);
-}
-
-#content .emblema span {
-  font: 400 2.5rem/1 var(--font-serif);
-  letter-spacing: .04em;
-  background: var(--gold-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-
-/* Rótulos com linhas em degradê (igual à abertura) */
-
-#content .sobretitulo,
-#content .numero-secao,
-#content .paleta-titulo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: .8rem;
-  color: var(--ouro);
-  text-transform: uppercase;
-  font: 500 .92rem var(--font-serif);
-  letter-spacing: .18em;
-}
-
-#content .sobretitulo::before,
-#content .sobretitulo::after,
-#content .numero-secao::before,
-#content .numero-secao::after,
-#content .paleta-titulo::before,
-#content .paleta-titulo::after {
-  content: "";
-  flex: 0 1 1.8rem;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--ouro));
-}
-
-#content .sobretitulo::after,
-#content .numero-secao::after,
-#content .paleta-titulo::after { transform: scaleX(-1); }
-
-
-/* Contagem */
-
-#content .relogio {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin-top: 16px;
-}
-
-#content .relogio div {
-  padding: 14px 0 12px;
-  border: 1px solid var(--linha);
-  border-radius: 8px;
-  background: var(--painel);
-}
-
-#content .relogio strong {
-  display: block;
-  font-size: clamp(2rem, 9vw, 3.2rem);
-  font-weight: 300;
-  line-height: 1.1;
-  color: var(--ouro-light);
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-#content .relogio span {
-  font: 500 .56rem var(--font-sans);
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-#content .data-legenda {
-  margin-top: 20px;
-  color: var(--ouro-light);
-  font: 500 .68rem var(--font-sans);
-  letter-spacing: .2em;
-}
-
-
-/* ======================================
-   SEÇÕES: um mesmo quadro, ligadas por um fio dourado
-====================================== */
-
-#content .secao {
-  position: relative;
-  max-width: 560px;
-  margin: 88px auto 0;
-  padding: 52px 22px;
-  border: 1px solid var(--ouro);
-  outline: 1px solid rgba(197, 164, 109, .33);
-  outline-offset: 6px;
-  background: var(--painel);
-  box-shadow: 0 22px 50px rgba(0, 0, 0, .35);
-}
-
-#content .secao::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 18px);
-  width: 1px;
-  height: 52px;
-  background: linear-gradient(180deg, transparent, var(--ouro));
-}
-
-#content .secao::after {
-  content: "✦";
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translate(-50%, -50%);
-  padding: 0 14px;
-  background: #3d0617;
-  color: var(--ouro-light);
-  font-size: 1rem;
-  line-height: 1.4;
-  text-shadow: 0 0 12px rgba(253, 169, 25, .9);
-}
-
-#content h2 {
-  margin: 4px 0 24px;
-  font: 400 clamp(2.9rem, 12vw, 3.8rem)/1.1 var(--font-script);
-  color: var(--ouro-light);
-  text-shadow: 0 3px 15px rgba(0, 0, 0, .5);
-  text-wrap: balance;
-}
-
-#content .texto {
-  max-width: 440px;
-  margin: 0 auto 24px;
-  text-wrap: pretty;
-}
-
-#content .citacao { font-style: italic; }
-#content .citacao p + p { margin-top: 1em; }
-
-#content .ass {
-  margin-top: 20px;
-  text-align: right;
-  font-style: italic;
-  color: var(--ouro);
-}
-
-#content .ass span {
-  padding-left: 4px;
-  font: normal 2.8rem/1.2 var(--font-script);
-  color: var(--ouro-light);
-}
-
-
-/* Data e local: um único bilhete, duas metades alinhadas */
-
-#content .bilhete {
-  border: 1px solid var(--linha);
-  border-radius: 8px;
-  background: rgba(25, 7, 14, .45);
-  box-shadow: inset 0 0 40px rgba(197, 164, 109, .07), 0 0 30px rgba(253, 169, 25, .1);
-}
-
-#content .bilhete-parte { padding: 30px 18px 28px; }
-
-#content .bilhete-data {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  text-align: left;
-}
-
-#content .dia {
-  font-size: 6.6rem;
-  font-weight: 300;
-  line-height: .9;
-  font-variant-numeric: lining-nums;
-  background: var(--gold-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 16px rgba(253, 169, 25, .35));
-}
-
-#content .bilhete-info {
-  padding-left: 16px;
-  border-left: 1px solid var(--linha);
-}
-
-#content .mes,
-#content .dia-semana {
-  white-space: nowrap;
-  text-transform: uppercase;
-  letter-spacing: .14em;
-  font: 500 .78rem var(--font-sans);
-  color: var(--creme);
-}
-
-#content .dia-semana { margin-top: 2px; color: var(--ouro); }
-
-#content .hora {
-  margin-top: 6px;
-  font-size: 2.3rem;
-  line-height: 1.1;
-  color: var(--ouro-light);
-}
-
-#content .bilhete-corte {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--ouro);
-  font-size: .8rem;
-}
-
-#content .bilhete-corte::before,
-#content .bilhete-corte::after {
-  content: "";
-  flex: 1;
-  border-top: 1px dashed var(--linha);
-}
-
-#content .icone-local {
-  width: 32px;
-  height: 32px;
-  margin-bottom: 8px;
-  fill: none;
-  stroke: var(--ouro);
-  stroke-width: 1.2;
-}
-
-#content .destaque {
-  margin-bottom: 6px;
-  font-size: clamp(1.7rem, 7vw, 2.1rem);
-  line-height: 1.3;
-  color: var(--ouro-light);
-}
-
-#content address { font-style: normal; }
-
-#content .bilhete .acoes { margin-top: 24px; }
-
-
-/* Botões (mesmo acabamento do botão da abertura) */
-
-#content .acoes {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: 30px;
-}
-
-#content .botao {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 288px;
-  min-height: 52px;
-  padding: 14px 18px;
-  border: 1px solid var(--ouro);
-  border-radius: 8px;
-  background: linear-gradient(135deg, var(--ouro-light), var(--ouro) 55%, #a8864d);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, .27);
-  color: var(--black);
-  text-decoration: none;
-  text-transform: uppercase;
-  font: 600 .7rem/1.5 var(--font-sans);
-  letter-spacing: .18em;
-  cursor: pointer;
-  transition: filter .3s, transform .3s;
-}
-
-#content .botao-linha {
-  background: transparent;
-  color: var(--ouro-light);
-}
-
-#content .botao:hover { filter: brightness(1.1); }
-#content .botao:active { transform: scale(.97); }
-
-#content .aviso {
-  min-height: 1.2em;
-  margin-top: 8px;
-  font-size: 1rem;
-  line-height: 1.2;
-  color: var(--ouro-light);
-}
-
-
-/* Dress code */
-
-#content .selo {
-  display: inline-block;
-  padding: 2px 16px;
-  border-block: 1px solid var(--linha);
-  color: var(--ouro);
-  font: 600 .62rem var(--font-sans);
-  letter-spacing: .26em;
-  text-transform: uppercase;
-}
-
-#content .preto-titulo {
-  margin: 16px 0 10px;
-  font-size: clamp(1.8rem, 7.5vw, 2.4rem);
-  line-height: 1.2;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: #fff;
-}
-
-#content .paleta-titulo { margin: 30px 0 22px; }
-
-#content .paleta {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
-}
-
-#content .paleta i {
-  display: block;
-  width: min(100%, 60px);
-  aspect-ratio: 1 / 1.6;
-  margin: 0 auto 10px;
-  border: 1px solid var(--ouro);
-  border-radius: 40px;
-  outline: 1px solid var(--linha);
-  outline-offset: 2px;
-  background:
-    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, .16) 45%, transparent 62%),
-    var(--tom);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, .45);
-}
-
-#content .paleta span {
-  display: block;
-  font-size: .85rem;
-  line-height: 1.2;
-}
-
-
-/* Confirmação */
-
-#content .campo {
-  display: block;
-  margin-bottom: 8px;
-  color: var(--ouro);
-  text-transform: uppercase;
-  font: 500 .62rem var(--font-sans);
-  letter-spacing: .22em;
-}
-
-#content input {
-  display: block;
-  width: 100%;
-  max-width: 288px;
-  margin: 0 auto 14px;
-  padding: 13px 14px;
-  border: 1px solid var(--linha);
-  border-radius: 8px;
-  background: rgba(16, 9, 13, .55);
-  color: var(--creme);
-  font: 400 16px var(--font-sans); /* 16px evita zoom no iPhone */
-  text-align: center;
-}
-
-#content input:focus { outline: 2px solid var(--ouro); outline-offset: 1px; }
-
-
-/* Presentes */
-
-#content .presentes {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 20px;
-}
-
-#content .presentes li {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 68px;
-  padding: 10px 4px;
-  border-bottom: 1px solid var(--linha);
-  line-height: 1.25;
-}
-
-#content .presentes li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-#content .presentes small {
-  margin-top: 3px;
-  font: 500 .66rem/1.35 var(--font-sans);
-  color: var(--ouro);
-}
-
-
-/* Rodapé */
-
-#content footer.rodape {
-  max-width: none;
-  margin: 56px -22px 0;
-  padding: 12px 16px calc(12px + var(--safe-bottom));
-  border-top: 1px solid var(--linha);
-  background: rgba(16, 9, 13, .92);
-}
-
-#content .rodape-info {
-  color: rgba(243, 232, 216, .55);
-  text-transform: uppercase;
-  font: 500 .54rem/1.6 var(--font-sans);
-  letter-spacing: .16em;
-}
-
-#content .rodape-info i { margin: 0 5px; font-style: normal; color: var(--ouro); }
-
-
-/* Revelação ao rolar */
-
-.js #content .revelar {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity .9s ease, transform .9s ease;
-}
-
-.js #content .revelar.visivel {
-  opacity: 1;
-  transform: none;
-}
-
-
-/* Responsividade */
-
-@media (min-width: 640px) {
-  #content .secao { padding-inline: 44px; }
-}
-
-@media (max-width: 899px) {
-  #content .menu-logo { display: none; }
-  #content .menu-convite { justify-content: center; padding-inline: 0; }
-  #content .menu-links { padding: 0 20px; gap: 22px; }
-}
-
-@media (max-width: 360px) {
-  #content .paleta { grid-template-columns: repeat(3, 1fr); row-gap: 18px; }
-}
-
-
-/* ======================================
-   ACESSIBILIDADE
-====================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .01ms !important;
-  }
-
-  .js #content .revelar {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* telas muito estreitas: data do bilhete um pouco menor */
-@media (max-width: 360px) {
-  #content .dia { font-size: 5rem; }
-  #content .bilhete-data { gap: 12px; }
-  #content .bilhete-info { padding-left: 12px; }
-  #content .mes, #content .dia-semana { letter-spacing: .08em; }
-}
-
-/* Dress code: texto elaborado e aviso do nome */
-
-#content .dress-texto {
-  max-width: 400px;
-  margin: 0 auto;
-  font-style: italic;
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-
-#content .aviso-nome { color: #ffb4b4; }
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <meta name="theme-color" content="#10090d">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Convite especial de 15 anos da Natália.">
+
+  <title>XV da Natália</title>
+
+  <script>
+    document.documentElement.className = "js";
+  </script>
+
+  <!-- Imagem de fundo (capa e convite): baixada já no início -->
+  <link rel="preconnect" href="https://i.pinimg.com" crossorigin>
+  <link rel="preload" as="image" href="https://i.pinimg.com/originals/a2/fb/ba/a2fbbac210730bc2fb8cc903c47adcc8.png" fetchpriority="high">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ======================================
+       ABERTURA ORIGINAL
+  ====================================== -->
+
+  <header class="hero" id="capa">
+
+    <canvas
+      class="luzes"
+      id="luzesCapa"
+      aria-hidden="true">
+    </canvas>
+
+    <div class="hero-content">
+
+      <p class="label">Uma noite inesquecível</p>
+
+      <h1>XV</h1>
+
+      <p class="hero-name">Natália</p>
+
+      <p class="hero-script">Você está convidado(a)</p>
+
+      <p class="hero-description">
+        Vocês acompanharam várias fases da minha vida,<br>
+        quero vocês comigo nessa nova fase
+      </p>
+
+      <button
+        class="gold-button open-btn"
+        id="botaoEntrar"
+        type="button">
+        ENTRAR NA CELEBRAÇÃO
+      </button>
+
+    </div>
+  </header>
+
+
+  <!-- ======================================
+       CONVITE PRINCIPAL
+  ====================================== -->
+
+  <main id="content" tabindex="-1">
+
+    <div class="cintilacoes" aria-hidden="true"></div>
+
+    <!-- MENU FIXO -->
+    <nav class="menu-convite" aria-label="Navegação do convite">
+
+      <a class="menu-logo" href="#inicio">XV <span>Natália</span></a>
+
+      <div class="menu-links">
+        <a href="#inicio" class="ativo" aria-current="location">Início</a>
+        <a href="#data">Data e local</a>
+        <a href="#dress-code">Dress code</a>
+        <a href="#confirmacao">Confirmação</a>
+        <a href="#presentes">Presentes</a>
+      </div>
+
+    </nav>
+
+
+    <!-- 1. CONTAGEM REGRESSIVA -->
+    <header class="convite-hero revelar" id="inicio">
+
+      <div class="contagem" id="contagem">
+
+        <p class="apresenta">Os quinze anos de</p>
+
+        <h1 class="titulo-nome">Natália</h1>
+
+        <p class="emblema" aria-label="XV anos"><span>XV</span></p>
+
+        <p class="sobretitulo" id="contagem-titulo">Faltam</p>
+
+        <div class="relogio" role="timer" aria-labelledby="contagem-titulo">
+          <div><strong id="dias">00</strong><span>Dias</span></div>
+          <div><strong id="horas">00</strong><span>Horas</span></div>
+          <div><strong id="minutos">00</strong><span>Minutos</span></div>
+          <div><strong id="segundos">00</strong><span>Segundos</span></div>
+        </div>
+
+        <p class="data-legenda">23 DE JANEIRO DE 2027 · 19H30</p>
+
+      </div>
+
+    </header>
+
+
+    <!-- 2. MENSAGEM -->
+    <section class="secao revelar" id="mensagem">
+
+      <span class="numero-secao">Uma nova fase</span>
+      <h2>Uma nova história começa aqui</h2>
+
+      <blockquote class="texto citacao">
+        <p>Ao longo da minha vida, tive a sorte de conhecer pessoas que fizeram parte de momentos e fases especiais. Cada uma, à sua maneira, deixou um pouquinho de si na minha história.</p>
+        <p>E agora, ao iniciar essa nova fase dos meus 15 anos, não poderia deixar de querer vocês ao meu lado. Afinal, momentos únicos ficam ainda mais bonitos quando compartilhados com pessoas especiais.</p>
+      </blockquote>
+
+      <p class="ass">Ass: <span>Natália</span></p>
+
+    </section>
+
+
+    <!-- 3. DATA E LOCAL -->
+    <section class="secao revelar" id="data">
+
+      <span class="numero-secao">Reserve esta data</span>
+      <h2>Data e local</h2>
+
+      <div class="bilhete">
+
+        <div class="bilhete-parte" id="horario">
+          <div class="bilhete-data">
+            <p class="dia">23</p>
+            <div class="bilhete-info">
+              <p class="mes">Janeiro · 2027</p>
+              <p class="dia-semana">Sábado</p>
+              <p class="hora">19h30</p>
+            </div>
+          </div>
+
+          <div class="acoes">
+            <a class="botao" id="agenda-google" target="_blank" rel="noopener">Salvar no Google Agenda</a>
+          </div>
+        </div>
+
+        <div class="bilhete-corte" aria-hidden="true"><span>✦</span></div>
+
+        <div class="bilhete-parte" id="local">
+          <svg class="icone-local" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>
+            <circle cx="12" cy="9.5" r="2.5"/>
+          </svg>
+          <p class="destaque">Life Eventos 2023</p>
+          <address id="endereco">
+            R. Olindo Sequinel, 275 – Capão Raso<br>
+            Curitiba – PR
+          </address>
+
+          <div class="acoes">
+            <a class="botao" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/dir/?api=1&amp;destination=Life+Eventos+2023%2C+R.+Olindo+Sequinel%2C+275%2C+Curitiba+-+PR">
+              Abrir rota no Google Maps
+            </a>
+            <button class="botao botao-linha" id="copiar-endereco" type="button">Copiar endereço</button>
+          </div>
+
+          <p class="aviso" id="aviso-copia" role="status"></p>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 5. DRESS CODE -->
+    <section class="secao revelar" id="dress-code">
+
+      <span class="numero-secao">Vista-se para a ocasião</span>
+      <h2>Dress code</h2>
+      <div class="card preto">
+        <p class="selo">Atenção</p>
+        <p class="preto-titulo">Preto obrigatório</p>
+        <p class="dress-texto">Com carinho, pedimos que todos os convidados vistam preto.</p>
+
+        <p class="paleta-titulo">Tons permitidos</p>
+
+        <ul class="paleta">
+          <li><i style="--tom: #000000"></i><span>Preto absoluto</span></li>
+          <li><i style="--tom: #111114"></i><span>Ônix</span></li>
+          <li><i style="--tom: #1d1715"></i><span>Ébano</span></li>
+          <li><i style="--tom: #0c1020"></i><span>Meia-noite</span></li>
+          <li><i style="--tom: #26272b"></i><span>Carvão</span></li>
+        </ul>
+      </div>
+
+    </section>
+
+
+    <!-- 6. CONFIRMAÇÃO -->
+    <section class="secao revelar" id="confirmacao">
+
+      <span class="numero-secao">Sua presença é especial</span>
+      <h2>Confirmação de presença</h2>
+
+      <div class="card">
+        <p class="destaque">Confirme até 22 de dezembro</p>
+        <p class="texto">Será uma alegria celebrar esse momento com você!</p>
+
+        <label class="campo" for="nome-convidado">Seu nome (obrigatório)</label>
+        <input id="nome-convidado" type="text" autocomplete="name" maxlength="80" minlength="2" required aria-describedby="aviso-nome" placeholder="Nome e sobrenome">
+
+        <a class="botao" id="whatsapp" href="#confirmacao" target="_blank" rel="noopener">Confirmar pelo WhatsApp</a>
+
+        <p class="aviso aviso-nome" id="aviso-nome" role="alert"></p>
+      </div>
+
+      <p class="observacao" role="note">
+        <strong>Observação:</strong> convidados menores de 18 anos cujo convite seja individual (e não familiar), caso precisem ir acompanhados por exigência dos pais ou responsáveis, poderão levar apenas 1 acompanhante responsável.
+      </p>
+
+    </section>
+
+
+    <!-- 7. PRESENTES -->
+    <section class="secao revelar" id="presentes">
+
+      <span class="numero-secao">Com carinho</span>
+      <h2>Sugestões de presentes</h2>
+
+      <ul class="presentes">
+        <li>Tênis de corrida/Sapatos <small>Tamanho 35/36</small></li>
+        <li>Maquiagem</li>
+        <li>Acessórios / joias pratas</li>
+        <li>Perfumes e Body splash <small>fragrâncias amadeiradas e florais</small></li>
+        <li>Dinheiro  <small>em cédula ou Pix (+55 41 9239-6642)</small></li>
+        <li>Wepink</li>
+        <li>Crocs  <small>Tamanho 35/36</small></li>
+        <li>Artigos do Corinthians</li>
+      </ul>
+
+    </section>
+
+
+    <!-- RODAPÉ -->
+    <footer class="rodape revelar">
+
+      <p class="rodape-info">
+        XV Natália <i aria-hidden="true">✦</i> 23.01.2027 <i aria-hidden="true"></p>
+
+    </footer>
+
+  </main>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
