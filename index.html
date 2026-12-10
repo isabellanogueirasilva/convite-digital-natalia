@@ -15,6 +15,10 @@
     document.documentElement.className = "js";
   </script>
 
+  <!-- Imagem de fundo (capa e convite): baixada já no início -->
+  <link rel="preconnect" href="https://i.pinimg.com" crossorigin>
+  <link rel="preload" as="image" href="https://i.pinimg.com/originals/a2/fb/ba/a2fbbac210730bc2fb8cc903c47adcc8.png" fetchpriority="high">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -82,7 +86,6 @@
         <a href="#dress-code">Dress code</a>
         <a href="#confirmacao">Confirmação</a>
         <a href="#presentes">Presentes</a>
-        <a href="#cronograma-secao">Programação</a>
       </div>
 
     </nav>
@@ -93,9 +96,11 @@
 
       <div class="contagem" id="contagem">
 
-        <p class="monograma" aria-hidden="true">XV</p>
+        <p class="apresenta">Os quinze anos de</p>
 
-        <p class="convite-nome">Natália</p>
+        <h1 class="titulo-nome">Natália</h1>
+
+        <p class="emblema" aria-label="XV anos"><span>XV</span></p>
 
         <p class="sobretitulo" id="contagem-titulo">Faltam</p>
 
@@ -120,69 +125,63 @@
       <h2>Uma nova história começa aqui</h2>
 
       <blockquote class="texto citacao">
-        Chegar aos 15 é descobrir que a vida está cheia de novas possibilidades.
-        É deixar para trás algumas versões de mim e abraçar tudo aquilo que ainda
-        está por vir. Quero celebrar esse momento especial ao lado de pessoas que
-        fazem parte da minha história.
+        <p>Ao longo da minha vida, tive a sorte de conhecer pessoas que fizeram parte de momentos e fases especiais. Cada uma, à sua maneira, deixou um pouquinho de si na minha história.</p>
+        <p>E agora, ao iniciar essa nova fase dos meus 15 anos, não poderia deixar de querer vocês ao meu lado. Afinal, momentos únicos ficam ainda mais bonitos quando compartilhados com pessoas especiais.</p>
       </blockquote>
-
-      <p class="frase">
-        Quinze anos são como uma rosa se abrindo: cada pétala guarda quem eu fui
-        e revela, com delicadeza, quem estou começando a ser.
-      </p>
 
       <p class="ass">Ass: <span>Natália</span></p>
 
     </section>
 
 
-    <!-- 3. DATA -->
+    <!-- 3. DATA E LOCAL -->
     <section class="secao revelar" id="data">
 
       <span class="numero-secao">Reserve esta data</span>
-      <h2>Data e hora</h2>
+      <h2>Data e local</h2>
 
-      <div class="card arco">
-        <p class="dia-semana">Sábado</p>
-        <p class="dia">23</p>
-        <p class="mes">de janeiro de 2027</p>
-        <p class="hora">19h30</p>
+      <div class="bilhete">
+
+        <div class="bilhete-parte" id="horario">
+          <div class="bilhete-data">
+            <p class="dia">23</p>
+            <div class="bilhete-info">
+              <p class="mes">Janeiro · 2027</p>
+              <p class="dia-semana">Sábado</p>
+              <p class="hora">19h30</p>
+            </div>
+          </div>
+
+          <div class="acoes">
+            <a class="botao" id="agenda-google" target="_blank" rel="noopener">Salvar no Google Agenda</a>
+          </div>
+        </div>
+
+        <div class="bilhete-corte" aria-hidden="true"><span>✦</span></div>
+
+        <div class="bilhete-parte" id="local">
+          <svg class="icone-local" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>
+            <circle cx="12" cy="9.5" r="2.5"/>
+          </svg>
+          <p class="destaque">Life Eventos 2023</p>
+          <address id="endereco">
+            R. Olindo Sequinel, 275 – Capão Raso<br>
+            Curitiba – PR
+          </address>
+
+          <div class="acoes">
+            <a class="botao" target="_blank" rel="noopener"
+               href="https://www.google.com/maps/dir/?api=1&amp;destination=Life+Eventos+2023%2C+R.+Olindo+Sequinel%2C+275%2C+Curitiba+-+PR">
+              Abrir rota no Google Maps
+            </a>
+            <button class="botao botao-linha" id="copiar-endereco" type="button">Copiar endereço</button>
+          </div>
+
+          <p class="aviso" id="aviso-copia" role="status"></p>
+        </div>
+
       </div>
-
-      <div class="acoes">
-        <button class="botao" id="agenda-arquivo" type="button">Adicionar ao calendário</button>
-      </div>
-
-    </section>
-
-
-    <!-- 4. LOCAL -->
-    <section class="secao revelar" id="local">
-
-      <span class="numero-secao">Nosso encontro</span>
-      <h2>Local da celebração</h2>
-
-      <div class="card">
-        <svg class="icone-local" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/>
-          <circle cx="12" cy="9.5" r="2.5"/>
-        </svg>
-        <p class="destaque">Life Eventos 2023</p>
-        <address id="endereco">
-          R. Olindo Sequinel, 275 – Capão Raso<br>
-          Curitiba – PR
-        </address>
-      </div>
-
-      <div class="acoes">
-        <a class="botao" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/dir/?api=1&amp;destination=Life+Eventos+2023%2C+R.+Olindo+Sequinel%2C+275%2C+Curitiba+-+PR">
-          Abrir rota no Google Maps
-        </a>
-        <button class="botao botao-linha" id="copiar-endereco" type="button">Copiar endereço</button>
-      </div>
-
-      <p class="aviso" id="aviso-copia" role="status"></p>
 
     </section>
 
@@ -192,11 +191,10 @@
 
       <span class="numero-secao">Vista-se para a ocasião</span>
       <h2>Dress code</h2>
-
       <div class="card preto">
         <p class="selo">Atenção</p>
         <p class="preto-titulo">Preto obrigatório</p>
-        <p>Todos os convidados devem vir vestidos de preto.</p>
+        <p class="dress-texto">Com carinho, pedimos que todos os convidados vistam preto.</p>
 
         <p class="paleta-titulo">Tons permitidos</p>
 
@@ -219,13 +217,15 @@
       <h2>Confirmação de presença</h2>
 
       <div class="card">
-        <p class="destaque">Confirme até 22 de janeiro</p>
+        <p class="destaque">Confirme até 22 de dezembro</p>
         <p class="texto">Será uma alegria celebrar esse momento com você!</p>
 
-        <label class="campo" for="nome-convidado">Seu nome</label>
-        <input id="nome-convidado" type="text" autocomplete="name" maxlength="80" placeholder="Nome e sobrenome">
+        <label class="campo" for="nome-convidado">Seu nome (obrigatório)</label>
+        <input id="nome-convidado" type="text" autocomplete="name" maxlength="80" minlength="2" required aria-describedby="aviso-nome" placeholder="Nome e sobrenome">
 
-        <a class="botao" id="whatsapp" target="_blank" rel="noopener">Confirmar pelo WhatsApp</a>
+        <a class="botao" id="whatsapp" href="#confirmacao" target="_blank" rel="noopener">Confirmar pelo WhatsApp</a>
+
+        <p class="aviso aviso-nome" id="aviso-nome" role="alert"></p>
       </div>
 
     </section>
@@ -237,34 +237,16 @@
       <span class="numero-secao">Com carinho</span>
       <h2>Sugestões de presentes</h2>
 
-      <p class="texto">
-        Sua presença é o mais importante. Se quiser me mimar,
-        aqui vão algumas ideias:
-      </p>
-
       <ul class="presentes">
-        <li>Tênis de corrida <small>Tamanho 35/36</small></li>
+        <li>Tênis de corrida<small>Tamanho 35/36</small></li>
         <li>Maquiagem</li>
-        <li>Acessórios prateados</li>
-        <li>Perfumes</li>
-        <li>Body splash</li>
-        <li>Dinheiro</li>
+        <li>Acessórios / joias pratas</li>
+        <li>Perfumes e Body splash <small>fragrâncias amadeiradas e florais</small></li>
+        <li>Dinheiro  <small>em cedula ou Pix (+55 41 9239-6642)</small></li>
         <li>Wepink</li>
-        <li>Crocs</li>
-        <li>Sapatos</li>
-        <li>Outros mimos</li>
+        <li>Crocs  <small>Tamanho 35/36</small></li>
+        <li>Artigos do Corinthians</li>
       </ul>
-
-    </section>
-
-
-    <!-- 8. CRONOGRAMA -->
-    <section class="secao revelar" id="cronograma-secao">
-
-      <span class="numero-secao">A programação</span>
-      <h2>Cronograma da noite</h2>
-
-      <ol class="linha-tempo" id="cronograma"></ol>
 
     </section>
 
@@ -272,15 +254,9 @@
     <!-- RODAPÉ -->
     <footer class="rodape revelar">
 
-      <p class="selo-xv" aria-hidden="true">XV</p>
-      <p class="convidado">Espero por você</p>
-      <p class="nome">Natália</p>
       <p class="rodape-info">
-        <span>23 · 01 · 2027 às 19h30</span>
-        <span>Life Eventos 2023 · Curitiba – PR</span>
+        XV Natália <i aria-hidden="true">✦</i> 23.01.2027 <i aria-hidden="true">
       </p>
-      <span class="linha-decorativa"></span>
-      <p class="assinatura">UMA NOITE PARA GUARDAR NA MEMÓRIA</p>
 
     </footer>
 
