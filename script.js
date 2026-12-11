@@ -17,7 +17,7 @@ const CONFIG = {
   // Informe o número com código do país + DDD + número.
   // Exemplo: 5541999999999
   // Deixe vazio para permitir que o convidado escolha o contato.
-  whatsapp: "554185045336",
+  whatsapp: "554184723087",
 
   mensagem:
     "Olá! Confirmo minha presença na festa de 15 anos da Natália, no dia 23/01/2027 às 19h30. Meu nome é: ",
